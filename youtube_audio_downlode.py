@@ -3,6 +3,9 @@ import os
 
 def download_youtube_audio(url, output_path="./audio"):
     try:
+        output_path = os.path.expanduser(output_path)
+        os.makedirs(output_path, exist_ok=True)
+
         print("Please wait...")
         yt = YouTube(url)
         print(f"Title: {yt.title}")
@@ -19,7 +22,7 @@ def download_youtube_audio(url, output_path="./audio"):
         new_file = base + ".mp3"
         os.rename(out_file, new_file)
 
-        print(f"Done , Please check :  {new_file}")
+        print(f"Done. Audio saved to: {os.path.abspath(new_file)}")
 
     except Exception as e:
         print(" Error :", e)
@@ -27,4 +30,5 @@ def download_youtube_audio(url, output_path="./audio"):
 
 if __name__ == "__main__":
     url = input("link : ").strip()
-    download_youtube_audio(url)
+    output_path = "./audio"
+    download_youtube_audio(url, output_path)

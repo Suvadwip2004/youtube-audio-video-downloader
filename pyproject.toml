@@ -1,0 +1,20 @@
+[project]
+name = "youtube-audio-video-downloader"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Suvadwip2004", email = "suvadwip14@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pytubefix>=11.2.0",
+    "yt-dlp>=2026.8.19",
+]
+
+[project.scripts]
+youtube-audio-video-downloader = "youtube_audio_video_downloader:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"

@@ -55,14 +55,18 @@ Run the audio downloader script:
 python youtube_audio_downlode.py
 ```
 
-When prompted, enter the YouTube video URL. The script will:
+When prompted, enter the YouTube video URL and the folder where you want the
+audio saved. Press Enter at the location prompt to use `./audio`. The script
+creates the folder if it does not exist and prints the full path of the saved
+file. It will:
 - Download the audio from the video
 - Convert it to MP3 format
-- Save it in the `audio` folder
+- Save it in the selected folder
 
 **Example:**
 ```
-YouTube video link : https://www.youtube.com/watch?v=VIDEO_ID
+link : https://www.youtube.com/watch?v=VIDEO_ID
+Download location [./audio]: /home/user/Music
 ```
 
 ### Download Video (MP4)
@@ -91,7 +95,7 @@ Enter URL of youtube video : https://www.youtube.com/watch?v=VIDEO_ID
 - Extracts audio stream from the video
 - Downloads the audio file
 - Converts the file extension to `.mp3`
-- Saves to the `./audio` directory
+- Saves to the selected directory, defaulting to `./audio`
 
 ### Video Downloader (`youtube_video_downlode.py or video_downloder2.py`)
 - Uses `yt-dlp` library (a fork of youtube-dl)
@@ -125,4 +129,3 @@ If you encounter any issues:
 2. Check that you have a stable internet connection
 3. Verify that the YouTube URL is valid and accessible
 4. Ensure you have write permissions in the project directory
-
